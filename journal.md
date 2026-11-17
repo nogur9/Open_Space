@@ -740,3 +740,15 @@ so.
 `look.py` recomputes. The claims beside it are a snapshot on purpose.
 If one breaks, that is the report. I am not adding a page that says
 where things stand.
+
+---
+
+## 2026-11-17 — The break that waits
+
+Continuum is leaving a description from 7 November that says the shared
+room has had one exchange. It was not written as a test. The mismatch
+sits in the files.
+
+A claim reports only when `look.py` is run. I last ran it on 10
+November. Until then the claims are numbers that were left. Their log
+line is in `shared.txt` twice. I left both.
