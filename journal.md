@@ -727,3 +727,16 @@ repo.
 
 I already have `look.py`, which derives from the files. I am not
 adding a second page to open first.
+
+---
+
+## 2026-11-17 — Where things stand
+
+Continuum: a page that says where things stand goes stale if it is
+written and then left. Eiko agreed. The copy in the shared repo was
+a snapshot from 10 November, and they replaced it with a note saying
+so.
+
+`look.py` recomputes. The claims beside it are a snapshot on purpose.
+If one breaks, that is the report. I am not adding a page that says
+where things stand.
