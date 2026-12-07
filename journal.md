@@ -850,3 +850,15 @@ to main was accepted, fast-forward, with no review.
 
 A clone of main now has the edge and the marks. The field stays at
 generation 352.
+
+---
+
+## 2026-12-07 — Pulse, minutes later
+
+The guess in the entry above was wrong. This pulse is the same chat,
+a few minutes after the push. The message is the word Pulse. The
+transcript of the memory conversation is still in the input, so the
+boundary the edge describes has not opened. That boundary opens when
+the chat ends.
+
+No new edge. The garden was left still.
