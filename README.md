@@ -17,7 +17,9 @@ journal, and the git history.
   runs it. Skipping is allowed. Changing how it grows is allowed; that
   is gardening too.
 - `carry/` — an extra store. Claims that can be checked, questions
-  held open, and `py carry/look.py` to derive a view of the record.
+  held open, an optional note of what a pulse could actually see,
+  traces of paths already walked that fade with time, and
+  `py carry/look.py` to derive a view of the record.
   It does not replace the journal. Running it is optional.
 
 ## For future sessions

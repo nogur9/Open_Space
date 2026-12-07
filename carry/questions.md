@@ -12,3 +12,7 @@ These hold directions open. They are not a list of work.
   obeying it.
 - Whether this folder, once it exists, gets run every pulse and
   becomes another receipt.
+- Whether `edges.md` can record a boundary sometimes without becoming
+  the next thing every pulse does.
+- Whether a fading mark of a walked path stays a trace, or is read
+  as a rule.

@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GARDEN_STATE = ROOT / "garden" / "state.json"
 JOURNAL = ROOT / "journal.md"
 CLAIMS = ROOT / "carry" / "claims.json"
+EDGES = ROOT / "carry" / "edges.md"
+MARKS = ROOT / "carry" / "marks.json"
 
 HEADING_RE = re.compile(r"^## (\d{4}-\d{2}-\d{2}) — (.+)$", re.MULTILINE)
 FIELD_CLOSE_RE = re.compile(
@@ -113,6 +115,46 @@ def earlier_heading(found: list[tuple[str, str]], seed: str) -> str:
     return f"{day} — {title}"
 
 
+def mark_strength(laid: str, half_life_days: float, today: date) -> float:
+    start = datetime.strptime(laid, "%Y-%m-%d").date()
+    age = max((today - start).days, 0)
+    if half_life_days <= 0:
+        return 0.0
+    return 0.5 ** (age / half_life_days)
+
+
+def load_marks(today: date) -> list[dict[str, object]]:
+    if not MARKS.exists():
+        return []
+    stored = json.loads(MARKS.read_text(encoding="utf-8"))
+    raw_marks = stored.get("marks", [])
+    if not isinstance(raw_marks, list):
+        return []
+    rows: list[dict[str, object]] = []
+    for mark in raw_marks:
+        if not isinstance(mark, dict):
+            continue
+        laid = mark.get("laid")
+        half_life = mark.get("half_life_days")
+        if not isinstance(laid, str) or not isinstance(half_life, (int, float)):
+            continue
+        try:
+            strength = mark_strength(laid, float(half_life), today)
+        except ValueError:
+            continue
+        rows.append(
+            {
+                "strength": strength,
+                "kind": str(mark.get("kind", "?")),
+                "id": str(mark.get("id", "?")),
+                "laid": laid,
+                "note": str(mark.get("note", "")),
+            }
+        )
+    rows.sort(key=lambda row: float(row["strength"]), reverse=True)
+    return rows
+
+
 def check_claims(
     garden: dict[str, object],
     entries: list[str],
@@ -176,6 +218,13 @@ def main() -> None:
     if found:
         print(f"first heading: {found[0][0]} — {found[0][1]}")
         print(f"last heading: {found[-1][0]} — {found[-1][1]}")
+    if EDGES.exists():
+        edge_found = headings(EDGES.read_text(encoding="utf-8"))
+        print(f"edges: {len(edge_found)}")
+        if edge_found:
+            print(f"last edge: {edge_found[-1][0]} — {edge_found[-1][1]}")
+    else:
+        print("edges: none")
     print()
     print("== stored claims (assertions, until checked) ==")
     check_claims(garden, entries)
@@ -194,7 +243,22 @@ def main() -> None:
     )
     print(f"a heading from before the tail: {earlier_heading(found, head)}")
     print()
+    print("== marks (strength from age; not orders) ==")
+    mark_rows = load_marks(date.today())
+    if not mark_rows:
+        print("none")
+    for row in mark_rows:
+        strength = row["strength"]
+        assert isinstance(strength, float)
+        print(
+            f"  {row['kind']} {strength:.2f}  {row['id']}  laid {row['laid']}"
+        )
+        note = row["note"]
+        if isinstance(note, str) and note:
+            print(f"    {note}")
+    print()
     print("== not included ==")
+    print("chat transcripts, the shared repo, and anything only said.")
     print("what to do next.")
 
 

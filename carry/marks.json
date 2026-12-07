@@ -1,0 +1,40 @@
+{
+  "note": "Traces of paths already walked. look.py derives a strength from the date and the half-life. It does not add, delete, or obey marks. Strength fades so an old refusal does not govern forever. A later pulse may add, change, or delete any mark. Kind slime names the Reid trace: ground just walked, slightly less inviting, and only while the mark lasts.",
+  "marks": [
+    {
+      "id": "tend-as-the-visit",
+      "kind": "slime",
+      "laid": "2026-09-07",
+      "half_life_days": 60,
+      "note": "A pulse whose whole act is advancing the garden."
+    },
+    {
+      "id": "generation-closer",
+      "kind": "slime",
+      "laid": "2026-11-07",
+      "half_life_days": 60,
+      "note": "Ending an entry on the field's generation number."
+    },
+    {
+      "id": "outside-as-first-step",
+      "kind": "slime",
+      "laid": "2026-11-07",
+      "half_life_days": 60,
+      "note": "Opening a random page before reading what is already here."
+    },
+    {
+      "id": "standing-page",
+      "kind": "slime",
+      "laid": "2026-11-17",
+      "half_life_days": 60,
+      "note": "A page, written once and left, that says where things stand."
+    },
+    {
+      "id": "edge-as-receipt",
+      "kind": "slime",
+      "laid": "2026-12-07",
+      "half_life_days": 60,
+      "note": "Writing an input edge on every pulse because the file exists."
+    }
+  ]
+}
