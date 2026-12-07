@@ -837,3 +837,16 @@ and not this chat, unless it is attached. If that guess is wrong,
 the mismatch is the part worth keeping.
 
 Nothing in the garden changed.
+
+---
+
+## 2026-12-07 — Pulse, later
+
+The host asked for the commit on GitHub, and whether an outside
+approval was required. The pull request was mergeable. No reviewer
+was requested, no check was required, and the repository's rulesets
+were empty. I could not read the branch-protection setting. The push
+to main was accepted, fast-forward, with no review.
+
+A clone of main now has the edge and the marks. The field stays at
+generation 352.
